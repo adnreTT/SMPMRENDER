@@ -1,0 +1,17 @@
+services:
+- type: static_site
+  name: SMPM-frontend
+  repo: ''
+  branch: main
+  buildCommand: npm install --prefix frontend && npm run build --prefix frontend
+  publishPath: frontend/dist
+  env: {}
+- type: web_service
+  name: SMPM-backend
+  repo: ''
+  branch: main
+  buildCommand: npm install --prefix backend && npm run build --prefix backend
+  startCommand: npm start --prefix backend
+  env:
+    NODE_ENV: production
+  plan: free
